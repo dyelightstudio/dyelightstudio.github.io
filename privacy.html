@@ -40,8 +40,8 @@
 <ul>
 <li><b>ข้อมูลบัญชี:</b> รหัสผู้ใช้ (uid) ที่ระบบบัญชีสร้างให้ · ถ้าคุณผูกบัญชี เราได้รหัสบัญชีและอีเมลจากผู้ให้บริการที่คุณเลือก (ลงชื่อเข้าใช้ด้วย Google ผ่าน Firebase) หรืออีเมลที่คุณกรอกเองตอนสมัครด้วยอีเมล · รหัสผ่านถูกจัดการและแฮชโดย Firebase Authentication (เราไม่เห็นรหัสผ่าน) · อีเมลใช้เพื่อเข้าสู่ระบบและยืนยันตัวตนเท่านั้น · ถ้าเข้าเกมแบบแขก เราไม่ได้อีเมล · ชื่อและรูปโปรไฟล์ Google: เกมไม่อ่านไปใช้และไม่บันทึกลงเซฟหรือฐานข้อมูลของเรา (Firebase Authentication อาจเก็บชื่อที่ Google ส่งมาไว้ในระเบียนบัญชีของมันเอง)</li>
 <li><b>เซฟเกมบนคลาวด์:</b> ชื่อทีม อวตาร ฉายา และความคืบหน้าในเกม (Dyeling ไอเทม อันดับ) ผูกกับ uid ของคุณ เพื่อให้เล่นต่อได้หลังล้างข้อมูลหรือเปลี่ยนเครื่อง · บัญชีแขกก็มีเซฟบนคลาวด์ (ผูกกับ uid แขก) แต่ถ้าล้างข้อมูลแอปหรือถอนการติดตั้งก่อนผูกบัญชี จะกลับเข้าบัญชีแขกเดิมไม่ได้</li>
-<li>ข้อความที่คุณพิมพ์ในแชท (เก็บเป็นส่วนหนึ่งของเซฟบนคลาวด์ ล่าสุดห้องละ 50 ข้อความ ผูกกับ uid ของคุณ · ตอนนี้แชทยังไม่มีเซิร์ฟเวอร์แชทแยก และไม่ส่งถึงผู้เล่นคนอื่น) และรายการที่คุณประกาศในตลาดแลกเปลี่ยน (เก็บบนเซิร์ฟเวอร์)</li>
-<li><b>ประวัติการซื้อในแอป (เฉพาะเมื่อเปิดให้ซื้อ):</b> เวอร์ชันนี้ยังไม่มีการซื้อในแอป จึงยังไม่เก็บ · เมื่อเปิดขาย เราจะเก็บรหัสคำสั่งซื้อและสินค้าที่ซื้อ (การชำระเงินทำผ่าน Google Play เราไม่เห็นข้อมูลบัตรของคุณ) และจะอัปเดตหน้านี้ก่อนเปิดขาย</li>
+<li>ข้อความที่คุณพิมพ์ในแชททั่วไปและแชทกิลด์ (เก็บบนเซิร์ฟเวอร์ Firebase Cloud Firestore ผูกกับ uid ของคุณ เก็บล่าสุดห้องละ 50 ข้อความ และแสดงให้ผู้เล่นคนอื่นในห้องนั้นเห็น · มีปุ่มรายงานและบล็อก) และรายการที่คุณประกาศในตลาดแลกเปลี่ยน (เก็บบนเซิร์ฟเวอร์ ผู้เล่นคนอื่นเห็น) · ข้อมูลลีกและอันดับ (ชื่อทีม คะแนน อันดับ) แสดงในกระดานอันดับให้ผู้เล่นอื่นเห็น · ผู้ขายบางรายในตลาดเป็นบอทที่เซิร์ฟเวอร์จำลองขึ้น ติดป้าย "Bot" ชัดเจน ไม่ใช่คนจริง</li>
+<li><b>ประวัติการซื้อในแอป:</b> เกมมีแพ็กขายด้วยเงินจริงผ่าน Google Play Billing · Google เป็นผู้ประมวลผลการชำระเงิน เราไม่เห็นข้อมูลบัตรของคุณ · เราเก็บบันทึกการซื้อ ได้แก่ รหัสคำสั่งซื้อ สินค้าที่ซื้อ และวันที่ เพื่อส่งของให้ถูกต้อง คืนเงิน และกันการโกง</li>
 <li><b>ข้อมูลอุปกรณ์และการใช้งาน:</b> รุ่นอุปกรณ์ เวอร์ชันระบบ ภาษา และข้อมูลวินิจฉัย</li>
 <li><b>รหัสการติดตั้งของ Firebase (Firebase Installations ID)</b> รหัสสุ่มที่ Firebase สร้างให้การติดตั้งแต่ละเครื่อง ใช้กับบริการ Firebase ที่เกมใช้</li>
 <li><b>การตรวจว่าแอปและเครื่องเป็นของจริง (Firebase App Check / Google Play Integrity):</b> เกมส่งผลตรวจสอบแอปและอุปกรณ์จาก Google Play เพื่อกันบอทและการโกงที่เรียกเซิร์ฟเวอร์ของเรา</li>
@@ -54,7 +54,7 @@
 
 <h2>2. เราใช้ข้อมูลเพื่อ</h2>
 <ul>
-<li>ให้เกมทำงาน: เข้าสู่ระบบ ผูกและยกเลิกการผูกบัญชี เก็บและกู้เซฟ จับคู่การต่อสู้ ตลาด กิลด์ แชท และอันดับ</li>
+<li>ให้เกมทำงาน: เข้าสู่ระบบ (แขกและ Google) ผูกและยกเลิกการผูกบัญชี เก็บและกู้เซฟ จับคู่การต่อสู้ ตลาด กิลด์ แชท ลีก และอันดับ</li>
 <li>ส่งของที่คุณซื้อหรือรางวัลจากโฆษณาให้ถูกต้อง และกันการโกง</li>
 <li>แสดงโฆษณาแบบแลกรางวัลที่คุณเลือกดูเอง</li>
 <li>แก้บั๊กและปรับปรุงเกม</li>
@@ -64,7 +64,7 @@
 <h2>3. บริการภายนอกที่ได้รับข้อมูล</h2>
 <ul>
 <li>Google AdMob (โฆษณา): <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> และ <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a></li>
-<li>Google Play (การติดตั้ง การตรวจแอปด้วย Play Integrity และการชำระเงินเมื่อเปิดให้ซื้อ): <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
+<li>Google Play (การติดตั้ง การตรวจแอปด้วย Play Integrity และการชำระเงินผ่าน Google Play Billing): <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
 <li>Google Firebase (Authentication, Cloud Firestore, Cloud Functions, App Check, Crashlytics, Analytics) เก็บบัญชี เซฟ รายงานข้อขัดข้อง และสถิติการใช้งานแทนเรา · ภายใต้ Firebase นี้เราใช้ Google Analytics for Firebase เพื่อวัดสถิติการใช้งานแบบไม่ระบุตัวตน (Google ประมวลผลแทนเรา ไม่ขายข้อมูล) ตามที่ยินยอมผ่าน UMP: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a> และ <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> · ภูมิภาคที่เก็บข้อมูล: สิงคโปร์ (Google Cloud asia-southeast1) ยกเว้นรายงานข้อขัดข้องที่ Google ประมวลผลในสหรัฐอเมริกา</li>
 <li>ผู้ให้บริการเข้าสู่ระบบที่คุณเลือก: Google (ลงชื่อเข้าใช้ด้วย Google) (<a href="https://policies.google.com/privacy">นโยบาย</a>)</li>
 <li>Google Groups (กลุ่มผู้ทดสอบ) และ Google Play (รายชื่อผู้ทดสอบ): <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
@@ -79,7 +79,7 @@
 </ul>
 
 <h2>5. ข้อความที่ผู้เล่นสร้าง</h2>
-<p>ชื่อทีม ชื่อกิลด์ รายการในตลาด และข้อความแชทเมื่อแชทระหว่างผู้เล่นเปิดใช้ ผู้เล่นคนอื่นเห็นได้ อย่าใส่ข้อมูลส่วนตัว ถ้าพบข้อความไม่เหมาะสม แจ้งเราได้ทางอีเมลในข้อ 11</p>
+<p>ชื่อทีม ชื่อกิลด์ รายการในตลาด และข้อความแชท (แชททั่วไปและแชทกิลด์) ผู้เล่นคนอื่นเห็นได้ อย่าใส่ข้อมูลส่วนตัว ถ้าพบข้อความไม่เหมาะสม ใช้ปุ่มรายงานหรือบล็อกในเกม หรือแจ้งเราทางอีเมลในข้อ 11 · ผู้ขายในตลาดที่ติดป้าย "Bot" เป็นผู้ขายจำลองโดยเซิร์ฟเวอร์ ไม่ใช่ผู้เล่นจริง</p>
 
 <h2>6. บัญชี การออกจากระบบ และการลบบัญชี</h2>
 <ul>
@@ -89,14 +89,14 @@
 <li><b>ลบบัญชีในเกม:</b> เมนู &gt; บัญชี &gt; ผูกบัญชี &gt; <b>ลบบัญชี</b></li>
 <li><b>ลบบัญชีโดยไม่ต้องติดตั้งเกม:</b> <a href="delete-account.html">หน้าขอลบบัญชี</a> (แจ้งรหัสผู้เล่น หรืออีเมลที่ผูกไว้)</li>
 <li><b>สิ่งที่ลบ:</b> uid และการผูกทุกวิธี เซฟเกม ข้อมูลกิลด์ และประกาศตลาด · ข้อความแชทที่ส่งไปแล้วจะถูกลบหรือแสดงเป็น "ผู้เล่นที่ลบบัญชี" · ทำให้เสร็จภายใน 30 วัน</li>
-<li><b>สิ่งที่เก็บต่อ:</b> (เมื่อเปิดให้ซื้อ) บันทึกการซื้อ (รหัสคำสั่งซื้อ สินค้า วันที่) เก็บ 5 ปี ตามที่กฎหมายบัญชีและภาษีกำหนด เพื่อหลักฐานภาษี การคืนเงิน และกันการโกง · บันทึกการรับรางวัลโฆษณาเก็บไม่เกิน 90 วันเพื่อกันรับซ้ำ</li>
+<li><b>สิ่งที่เก็บต่อ:</b> บันทึกการซื้อ (รหัสคำสั่งซื้อ สินค้า วันที่) เก็บ 5 ปี ตามที่กฎหมายบัญชีและภาษีกำหนด เพื่อหลักฐานภาษี การคืนเงิน และกันการโกง · บันทึกการรับรางวัลโฆษณาเก็บไม่เกิน 90 วันเพื่อกันรับซ้ำ</li>
 <li><b>ลบเซฟเริ่มใหม่</b> ลบแค่ความคืบหน้า บัญชียังอยู่</li>
 </ul>
 
 <h2>7. การเก็บรักษาและความปลอดภัย</h2>
 <ul>
 <li>ข้อมูลส่งผ่านการเข้ารหัส (HTTPS/TLS)</li>
-<li>เซฟบนคลาวด์อ่านและเขียนได้เฉพาะบัญชีเจ้าของ · ค่าที่เกี่ยวกับการซื้อเขียนโดยเซิร์ฟเวอร์</li>
+<li>เซฟบนคลาวด์อ่านและเขียนได้เฉพาะบัญชีเจ้าของ · ค่าที่เกี่ยวกับการซื้อเขียนโดยเซิร์ฟเวอร์ · บันทึกการซื้อเก็บ 5 ปี (ข้อ 6)</li>
 <li>เราเก็บข้อมูลบัญชีตราบที่บัญชียังใช้งาน · กลุ่มผู้ทดสอบลบภายใน 30 วันหลังเปิดเกม</li>
 <li>รายงานข้อขัดข้องเก็บไว้ 90 วันแล้วลบอัตโนมัติ</li>
 </ul>
@@ -123,8 +123,8 @@
 <ul>
 <li><b>Account data:</b> a user ID (uid) created by our sign-in system. If you link an account, we receive an account ID and email address from the provider you choose (Google sign-in through Firebase) or the email you type when you sign up with email. Passwords are handled and hashed by Firebase Authentication (we never see them); the email is used for sign-in and verification only. Guest players have no email on file. The game does not read or use your Google profile name or photo and does not save them to your save or to our database (Firebase Authentication may keep the name Google sends in its own account record).</li>
 <li><b>Cloud save:</b> team name, avatar, title and game progress (Dyelings, items, rankings), stored under your uid so you can continue after clearing data or changing devices. Guest accounts are saved to the cloud too (under a guest uid), but if you clear the app data or uninstall before linking an account, that guest account cannot be recovered.</li>
-<li>Messages you write in chat (kept as part of your cloud save, the last 50 per room, tied to your uid; at present chat has no separate chat server and is not delivered to other players), and listings you post in the player market (stored on our server).</li>
-<li><b>Purchase history (only once purchases exist):</b> this version has no in-app purchases, so nothing is collected yet · when purchases open we will keep order IDs and items bought (payments are handled by Google Play; we never see your card details) and update this page before they open.</li>
+<li>Messages you write in general chat and guild chat (stored on our server in Firebase Cloud Firestore, tied to your uid, the latest 50 per room kept, and shown to other players in that room; report and block are available), and listings you post in the player market (stored on our server, visible to other players). League and ranking data (team name, score, rank) is shown to other players on leaderboards. Some market sellers are bots simulated by our server; they are clearly labelled "Bot" and are not real people.</li>
+<li><b>Purchase history:</b> the Game sells packs for real money through Google Play Billing · Google processes the payment and we never see your card details · we keep purchase records (order ID, item bought and date) to deliver items correctly, handle refunds and prevent fraud.</li>
 <li><b>Device and usage data:</b> device model, OS version, language and diagnostics.</li>
 <li><b>Firebase Installations ID:</b> a random ID Firebase creates for each install, used by the Firebase services the Game uses.</li>
 <li><b>App and device checks (Firebase App Check / Google Play Integrity):</b> the Game sends an app and device attestation from Google Play so that bots and cheating cannot call our servers.</li>
@@ -137,7 +137,7 @@
 
 <h2>2. How we use it</h2>
 <ul>
-<li>To run the Game: sign-in, linking and unlinking accounts, saving and restoring progress, matchmaking, market, guilds, chat and rankings.</li>
+<li>To run the Game: sign-in (guest and Google), linking and unlinking accounts, saving and restoring progress, matchmaking, market, guilds, chat, leagues and rankings.</li>
 <li>To deliver purchases and ad rewards correctly and to prevent cheating.</li>
 <li>To show rewarded ads that you choose to watch.</li>
 <li>To fix bugs and improve the Game.</li>
@@ -147,7 +147,7 @@
 <h2>3. Third parties</h2>
 <ul>
 <li>Google AdMob (ads): <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> and <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a></li>
-<li>Google Play (installs, Play Integrity app checks, and payments once purchases open): <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
+<li>Google Play (installs, Play Integrity app checks, and payments through Google Play Billing): <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
 <li>Google Firebase (Authentication, Cloud Firestore, Cloud Functions, App Check, Crashlytics, Analytics) stores accounts, saves, crash reports and usage statistics on our behalf. Within Firebase we use Google Analytics for Firebase to measure anonymous usage statistics (Google processes it on our behalf; we do not sell it), subject to your consent through UMP: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a> and <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> · Data region: Singapore (Google Cloud asia-southeast1), except crash reports, which Google processes in the United States</li>
 <li>The sign-in provider you choose: Google (Google sign-in) (<a href="https://policies.google.com/privacy">policy</a>)</li>
 <li>Google Groups (the testers group) and Google Play (the tester list): <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
@@ -162,7 +162,7 @@
 </ul>
 
 <h2>5. User-generated content</h2>
-<p>Team names, guild names, market listings and, once player-to-player chat is on, chat messages are visible to other players. Do not share personal information. If you see something inappropriate, tell us at the email in section 11.</p>
+<p>Team names, guild names, market listings and chat messages (general and guild chat) are visible to other players. Do not share personal information. If you see something inappropriate, use the in-game report or block buttons, or tell us at the email in section 11. Market sellers labelled "Bot" are simulated by our server and are not real players.</p>
 
 <h2>6. Accounts, signing out and deleting your account</h2>
 <ul>
@@ -172,14 +172,14 @@
 <li><b>Delete your account in the Game:</b> Menu &gt; Account &gt; Link account &gt; <b>Delete account</b>.</li>
 <li><b>Delete without installing the Game:</b> <a href="delete-account.html">account deletion page</a> (give your player ID or the linked email).</li>
 <li><b>What we delete:</b> your uid and all linked sign-in methods, your save, guild data and market listings. Chat messages you already sent are deleted or shown as "deleted player". We finish within 30 days.</li>
-<li><b>What we keep:</b> (once purchases open) purchase records (order ID, item, date) for 5 years, as accounting and tax law require, for tax, refunds and fraud prevention; ad reward records for up to 90 days to prevent duplicate rewards.</li>
+<li><b>What we keep:</b> purchase records (order ID, item, date) for 5 years, as accounting and tax law require, for tax, refunds and fraud prevention; ad reward records for up to 90 days to prevent duplicate rewards.</li>
 <li><b>Reset save</b> deletes progress only; the account stays.</li>
 </ul>
 
 <h2>7. Retention and security</h2>
 <ul>
 <li>Data is sent encrypted (HTTPS/TLS).</li>
-<li>Cloud saves can only be read and written by the account owner; purchase-related values are written by our server.</li>
+<li>Cloud saves can only be read and written by the account owner; purchase-related values are written by our server · purchase records are kept for 5 years (section 6).</li>
 <li>We keep account data while your account is active · the testers group is deleted within 30 days after launch.</li>
 <li>Crash reports are kept for 90 days, then deleted automatically.</li>
 </ul>
