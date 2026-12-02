@@ -537,3 +537,13 @@ body { overflow-x: clip; }
   .pr-row { grid-template-columns: 1fr; gap: 14px; margin: 36px 0; }
   .pr-row:nth-child(even) .pr-img { order: 0; }
 }
+.launchcodes { text-align: center; margin: 8px auto 0; }
+.hero .launchcodes { max-width: 760px; padding: 8px 14px 10px; border-radius: 18px; background: rgba(40, 24, 70, .62); }
+.hero .launchcodes .lc-h, .hero .launchcodes .fine { color: #fff; }
+.launchcodes .lc-row .giftcode { margin: 8px 0 0; padding: 4px 12px; }
+.launchcodes .lc-row .giftcode b { font-size: 1.1em; }
+.launchcodes .lc-row { gap: 0 8px; }
+.launchcodes .lc-h { font-size: 1.1em; margin: 0; }
+.launchcodes .lc-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; }
+.pr-codes .launchcodes { padding: 18px 0 6px; }
+.pr-codes .launchcodes .fine { color: var(--plum); text-shadow: none; }
